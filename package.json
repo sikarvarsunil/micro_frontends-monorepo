@@ -1,0 +1,24 @@
+{
+  "name": "microfrontends-monorepo",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"yarn workspace host start\" \"yarn workspace remote-react start\" \"yarn workspace remote-angular start\"",
+    "build:prod": "./scripts/build-production.sh",
+    "deploy:staging": "./scripts/deploy.sh staging",
+    "deploy:prod": "./scripts/deploy.sh production",
+    "health:check": "./scripts/health-check.sh",
+    "docker:build": "docker build -t microfrontend:latest .",
+    "docker:run": "docker run -p 80:80 microfrontend:latest",
+    "docker:compose:up": "docker-compose up -d",
+    "docker:compose:down": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}

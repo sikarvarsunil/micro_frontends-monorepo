@@ -1,0 +1,54 @@
+version: '3.8'
+
+services:
+  # Host application
+  host:
+    build:
+      context: .
+      dockerfile: packages/host/Dockerfile
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./packages/host:/app
+      - /app/node_modules
+    depends_on:
+      - remote-react
+      - remote-angular
+
+  # Remote React application
+  remote-react:
+    build:
+      context: .
+      dockerfile: packages/remote-react/Dockerfile
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./packages/remote-react:/app
+      - /app/node_modules
+
+  # Remote Angular application
+  remote-angular:
+    build:
+      context: .
+      dockerfile: packages/remote-angular/Dockerfile
+    ports:
+      - "4200:4200"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./packages/remote-angular:/app
+      - /app/node_modules
+
+  # Production build
+  production:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - NODE_ENV=production 
